@@ -1,5 +1,7 @@
 # Working agreement for Cape Explorer
 
+Tools and services are listed in `TOOLS.md`. Update it when one is added, dropped or switched.
+
 ## Deploy
 
 - **Always deploy and sync without asking.** After committing work on
