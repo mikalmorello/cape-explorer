@@ -69,6 +69,34 @@
   padding-top: 58px;
 }
 
+/* Phones: the title and town filter share the first row, the views get the
+   second. On one row the town filter was pushed off the screen. */
+@media (max-width: 700px) {
+  .app-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .view-toggle {
+    order: 1;
+    width: 100%;
+  }
+
+  .view-toggle button {
+    flex: 1;
+    padding: 4px;
+  }
+
+  .town-filter select {
+    max-width: 33vw;
+  }
+
+  .app-main {
+    padding-top: 96px;
+  }
+}
+
 .map-view {
   position: fixed;
   inset: 0;
