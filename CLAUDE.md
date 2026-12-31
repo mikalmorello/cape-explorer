@@ -62,3 +62,9 @@ rules worth restating because they're easy to violate by default:
   `playwright` package isn't a project dependency, but a global install
   is reachable at `/opt/node22/lib/node_modules/playwright`, and
   Chromium is pre-installed at `/opt/pw-browsers/chromium`).
+
+## Shared standards and checklist
+Before working here, read the private `standards` repo: `STANDARDS.md` (rules and the owner's preferences),
+`PROJECTS.md` and `CHECKLIST.md`. If you cannot reach it, say so instead of guessing.
+This project's own requirements are in `openspec/`. If the project departs from either, write it down here with
+the reason and tell the owner.
