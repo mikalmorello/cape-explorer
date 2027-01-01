@@ -12,7 +12,6 @@ What this project runs on. Update it whenever a tool or service is added, droppe
 | US Census, OpenStreetMap | Source of the town outlines and water shapes | Free |
 | Turf, `shapefile`, `osmtogeojson` | Preparing that map data | Free |
 | Google Analytics | Counting visits, from `public/analytics.js` | Free |
-| Formspree | Contact form messages, through the shared `public/contact-form.js` | Free plan, 50 messages a month across all sites |
 | oxlint | Code checks (`npm run lint`) | Free |
 | OpenSpec | Specs and planned changes, in `openspec/` | Free |
 
