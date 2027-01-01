@@ -1,9 +1,10 @@
+# The same in every project (standards repo, templates/workflows).
 name: Build check
 
 on:
   pull_request:
   push:
-    branches: ['claude/**']
+    branches: ['claude/**', 'feature/**']
 
 permissions:
   contents: read
@@ -18,4 +19,5 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm test --if-present
       - run: npm run build

@@ -1,3 +1,4 @@
+# The same in every project (standards repo, templates/workflows). Only the lines marked "This project" may differ.
 name: Deploy to GitHub Pages
 
 on:
@@ -7,36 +8,41 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# A deploy that has started finishes; the newest one waiting goes next.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
+    # Only main deploys, and free GitHub Pages needs a public repo.
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
-      - name: Restore photo harvest cache
-        uses: actions/cache@v4
+      - run: npm test --if-present
+      # This project: photos come from shared albums at deploy time.
+      - uses: actions/cache@v4
         with:
           path: src/data/photos-cache.json
           key: photo-harvest-${{ github.run_id }}
           restore-keys: |
             photo-harvest-
-      - name: Fetch photos from shared albums
-        run: node scripts/fetch-photos.mjs
+      - run: node scripts/fetch-photos.mjs
       - run: npm run build
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -44,6 +50,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
