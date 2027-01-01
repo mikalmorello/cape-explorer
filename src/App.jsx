@@ -58,6 +58,9 @@ function App() {
             ))}
           </select>
         </label>
+        <button type="button" className="contact-open" data-contact-open>
+          Contact
+        </button>
       </header>
       <main className="app-main">
         {view === 'map' && <MapView town={town} />}
@@ -65,6 +68,7 @@ function App() {
         {view === 'photos' && <PhotosView />}
         {view === 'itineraries' && <ItinerariesView />}
       </main>
+      <contact-form popup="" site="Cape Explorer" form-id="xjyrzlrl"></contact-form>
     </div>
   )
 }
