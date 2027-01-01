@@ -1,7 +1,7 @@
 // Build-time photo harvester: fetches a cover image URL per location
 // into src/data/photos.json ({ locationId: coverUrl }). Prefers
 // `coverPhotoLink` (a single-photo share link, useful when the main
-// album is gated to invited people) and falls back to `photoAlbum`.
+// album is not public) and falls back to `photoAlbum`.
 // Full albums are reached via `photoAlbum` itself, not harvested. Runs
 // in the deploy workflow before `vite build`. Fail-open: a broken link
 // logs a warning and keeps the last-known-good cover (or yields none,

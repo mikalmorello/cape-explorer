@@ -55,13 +55,11 @@ function LocationDetail({ location, cover, onClose }) {
           </a>
         )}
       </article>
-      <a href={location.photoAlbum} target="_blank" rel="noreferrer">
-        <img
-          className="photo-detail-cover"
-          src={coverUrl(cover)}
-          alt={location.name}
-        />
-      </a>
+      <img
+        className="photo-detail-cover"
+        src={coverUrl(cover)}
+        alt={location.name}
+      />
     </div>
   )
 }

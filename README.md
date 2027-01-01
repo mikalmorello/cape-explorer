@@ -36,8 +36,8 @@ as cards.
       "address": "…, West Barnstable, MA …", // optional — full street address, informational
       "coordsVerified": false,           // optional — present + false when coords are an estimate
       "website": "https://…",            // optional
-      "photoAlbum": "https://photos.app.goo.gl/…", // optional — link to the full album (public or gated)
-      "coverPhotoLink": "https://photos.google.com/share/…?key=…", // optional — public single-photo link for the cover, when photoAlbum is gated
+      "photoAlbum": "https://photos.app.goo.gl/…", // optional — link to the full album (public only)
+      "coverPhotoLink": "https://photos.google.com/share/…?key=…", // optional — public single-photo link for the cover, when the album is not public
       "notes": "Entrance off Route 6A.", // optional
       "activities": [                    // optional — can be empty: a saved place
         {
@@ -79,20 +79,17 @@ Rules of thumb:
   hours, caveats) on your own initiative — locations carry only what
   the user explicitly dictates. If they give you specific text for
   `notes`, use it verbatim; otherwise leave the field out entirely.
-- `photoAlbum` is the "view full album" link shown in the UI. For a
-  fully public album, use the `photos.app.goo.gl` shareable link — the
-  harvester also uses it to grab the cover, and linking one makes it
-  effectively public via the site.
-- To gate the full album to people you invite while still showing a
-  cover to everyone, use a `photos.google.com/album/...` URL (visitors
-  without access get Google's own sign-in/request-access screen) for
-  `photoAlbum`, and separately share **one photo** on its own (Google
-  Photos treats a single-item share as its own independent public
-  mini-album) for `coverPhotoLink` — that's what the harvester fetches
-  the cover from. **Turning off an album's own link sharing kills that
-  exact link for everyone, including invited people** — invited people
-  view it through their own Google Photos account instead, so don't
-  expect the old link to keep working for them.
+- `photoAlbum` is the "view full album" link shown in the UI. Use it only
+  for a fully public album, with its `photos.app.goo.gl` link: anyone
+  who opens the site can then open the album.
+- Google Photos has no link limited to invited people. Never use a
+  `photos.google.com/album/...` address from the browser bar: it opens
+  only for the album's owner and is a missing page for everyone else,
+  invited or not.
+- For an album that is not public, leave `photoAlbum` out and share
+  **one photo** on its own for `coverPhotoLink`. The site shows that
+  cover with no album link. Invited people open the album in their own
+  Google Photos.
 - At deploy time `scripts/fetch-photos.mjs` harvests one **cover
   image** (preferring `coverPhotoLink`, falling back to `photoAlbum`)
   into `src/data/photos.json` for the Photos view. Covers refresh on

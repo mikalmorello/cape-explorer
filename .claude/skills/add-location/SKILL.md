@@ -32,22 +32,16 @@ The file has a single `locations` array. Fields:
 - `coordsVerified` (optional, `false`): set when a precise geocode
   couldn't be found and `lat`/`lng` are an address-based estimate.
 - `website` (optional)
-- `photoAlbum` (optional): the "view full album" link. Public case: a
-  `photos.app.goo.gl` shareable link (also used as the cover source).
-  Gated case: a `photos.google.com/album/...` URL that requires the
-  viewer to be invited — pair it with `coverPhotoLink` below so a
-  cover still shows for everyone. Remind the user that a public
-  `photoAlbum` is effectively public via the site.
+- `photoAlbum` (optional): the "view full album" link. Only for a fully
+  public album, with its `photos.app.goo.gl` link. Remind the user that
+  this makes the album public via the site. Never use a
+  `photos.google.com/album/...` URL: it only opens for the album's owner
+  and is a missing page for everyone else, invited or not.
 - `coverPhotoLink` (optional): a Google Photos **single-photo** share
-  link (`https://photos.google.com/share/...?key=...`), used only when
-  `photoAlbum` is gated. Sharing one photo on its own creates its own
-  independent public mini-album in Google Photos, separate from the
-  main album's sharing state — that's what makes a public cover
-  possible alongside a gated gallery. **Warn the user explicitly**:
-  turning off an album's link sharing kills that link for everyone,
-  including people they've invited individually (invited people see it
-  in their own Google Photos account instead) — don't assume the old
-  link still works for anyone once link sharing is off.
+  link (`https://photos.google.com/share/...?key=...`), used when the
+  album is not public. Leave `photoAlbum` out in that case: the site
+  shows the cover with no album link, and invited people open the album
+  in their own Google Photos.
 - Cover harvesting at deploy time into `src/data/photos.json` prefers
   `coverPhotoLink`, falling back to `photoAlbum`; cover changes appear
   after the next deploy.
