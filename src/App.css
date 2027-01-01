@@ -61,6 +61,24 @@
   padding: 4px 8px;
 }
 
+.contact-open {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: none;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+contact-form {
+  --contact-accent: var(--text-h);
+  --contact-on-accent: var(--bg);
+  --contact-surface: var(--bg);
+  --contact-text: var(--text-h);
+  --contact-radius: 6px;
+}
+
 .app-main {
   height: 100%;
   overflow-y: auto;
@@ -80,7 +98,11 @@
 
   .view-toggle {
     order: 1;
-    width: 100%;
+    flex: 1;
+  }
+
+  .contact-open {
+    order: 2;
   }
 
   .view-toggle button {
